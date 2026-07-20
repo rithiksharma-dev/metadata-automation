@@ -1,0 +1,21 @@
+steps:
+  - name: python:3.11
+
+    entrypoint: bash
+
+    secretEnv:
+      - GITHUB_TOKEN
+
+    args:
+      - -c
+      - |   
+        pip install -r requirements.txt
+
+        python pipeline.py
+
+availableSecrets:
+
+    secretManager:
+
+    -versionName: projects/ge-appliances-enterprise/secrets/Dataform/versions/latest
+    env: GITHUB_TOKEN
